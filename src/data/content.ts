@@ -330,6 +330,7 @@ export const ui = {
   courses: { en: 'Courses', es: 'Cursos' },
   jury: { en: 'Thesis committee member', es: 'Jurado de tesis' },
   activities: { en: 'Other academic activities', es: 'Otras actividades académicas' },
+  toTop: { en: 'Back to top', es: 'Volver arriba' },
   supervision: { en: 'Thesis co-supervision · B.Sc. in Computer Science, UBA', es: 'Co-dirección de tesis · Lic. en Ciencias de la Computación, UBA' },
   software: { en: 'Software', es: 'Software' },
   press: { en: 'In the press', es: 'En los medios' },

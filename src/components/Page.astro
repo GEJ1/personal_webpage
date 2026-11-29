@@ -30,7 +30,7 @@ const sections = [
   ['media', ui.nav.media], ['teaching', ui.nav.teaching], ['writing', ui.nav.writing],
 ] as const;
 ---
-<div class="shell">
+<div class="shell" id="top">
   <div class="lang" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
     <a href="/" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>English</a>
     <a href="/es/" lang="es" aria-current={lang === 'es' ? 'page' : undefined}>Español</a>
@@ -205,7 +205,17 @@ const sections = [
   </main>
 </div>
 
+<a href="#top" class="to-top" aria-label={t(ui.toTop, lang)} title={t(ui.toTop, lang)}>↑</a>
+
 <script>
+  // Botón "volver arriba": aparece después de la primera pantalla
+  const toTop = document.querySelector<HTMLAnchorElement>('.to-top');
+  if (toTop) {
+    const update = () => toTop.classList.toggle('visible', scrollY > innerHeight * 0.8);
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
   // Armar el link de mail (está invertido en el HTML para que no lo levanten los robots)
   document.querySelectorAll<HTMLAnchorElement>('.mail-link').forEach((a) => {
     const r = (x = '') => [...x].reverse().join('');
@@ -344,6 +354,22 @@ const sections = [
   .talks a:hover .talk-title { color: var(--accent); }
 
   footer { color: var(--muted); font-size: 0.85rem; }
+
+  /* Volver arriba: solo cuando el índice de la izquierda no queda fijo (pantallas bajas y celular) */
+  .to-top {
+    position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom));
+    width: 44px; height: 44px; border-radius: 50%;
+    display: none; align-items: center; justify-content: center;
+    background: var(--surface); color: var(--accent); border: 1px solid var(--rule);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 1.2rem; z-index: 20;
+    opacity: 0; transform: translateY(8px); pointer-events: none;
+    transition: opacity .2s, transform .2s, border-color .15s;
+  }
+  .to-top:hover { text-decoration: none; border-color: var(--accent); }
+  @media (max-height: 799px), (max-width: 860px) {
+    .to-top { display: flex; }
+    .to-top.visible { opacity: 0.92; transform: none; pointer-events: auto; }
+  }
 
   @media (max-width: 860px) {
     .shell { grid-template-columns: 1fr; gap: 32px; padding: 72px 16px 48px; }
