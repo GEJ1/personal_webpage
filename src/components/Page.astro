@@ -243,7 +243,12 @@ const sections = [
     grid-template-columns: 250px minmax(0, 1fr);
     gap: 64px;
   }
-  .side { position: sticky; top: 76px; align-self: start; }
+  .side { align-self: start; }
+  /* Fija solo si la columna entra entera en la pantalla (~705px de alto + 76px arriba + margen).
+     Si se agrega contenido a la columna, subir este umbral. */
+  @media (min-height: 800px) and (min-width: 861px) {
+    .side { position: sticky; top: 76px; }
+  }
   .photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
   .name { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.01em; }
   .role { margin: 0 0 6px; font-weight: 500; }
