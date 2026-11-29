@@ -3,6 +3,7 @@ import {
   type Lang, t, profile, about, current, previous, news, publications, selfAuthor,
   software, press, talks, teaching, supervision, writing, ui,
 } from '../data/content';
+import NewTab from './NewTab.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,6 +20,8 @@ const pubGroups = [
 const scholar = profile.links.find((l) => l.label === 'Google Scholar')?.url;
 const boldSelf = (authors: string) => authors.replace(selfAuthor, (m) => `<strong>${m}</strong>`);
 const [user, domain] = profile.email.split('@');
+// Contenido externo que se consulta: abre en pestaña nueva
+const ext = { target: '_blank', rel: 'noopener' };
 
 const sections = [
   ['about', ui.nav.about], ['current', ui.nav.current], ['research', ui.nav.research],
@@ -74,7 +77,7 @@ const sections = [
             <div class="course-head"><span>{t(x.title, lang)}</span><span class="period">{x.period}</span></div>
             <span class="muted">{t(x.where, lang)}</span>
             <p class="course-text">{t(x.text, lang)}</p>
-            <p class="course-text small">{x.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url}>{t(l.label, lang)}</a></>)}</p>
+            <p class="course-text small">{x.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} {...ext}>{t(l.label, lang)}<NewTab lang={lang} /></a></>)}</p>
           </li>
         ))}
       </ul>
@@ -90,9 +93,28 @@ const sections = [
               <li>
                 <span class="year">{p.year}</span>
                 <div>
-                  <a class="pub-title" href={p.url}>{p.title}</a>
+                  <a class="pub-title" href={p.url} {...ext}>{p.title}<NewTab lang={lang} /></a>
                   <p class="authors" set:html={boldSelf(p.authors)} />
                   <p class="venue">{p.venue}</p>
+                  {(p.abstract || p.bibtex) && (
+                    <div class="pub-actions">
+                      {p.abstract && (
+                        <details>
+                          <summary>{t(ui.abstract, lang)}</summary>
+                          <p class="abstract" lang="en">{p.abstract}</p>
+                        </details>
+                      )}
+                      {p.bibtex && (
+                        <details>
+                          <summary>{t(ui.cite, lang)}</summary>
+                          <div class="cite">
+                            <pre><code>{p.bibtex}</code></pre>
+                            <button type="button" class="copy" data-copied={t(ui.copied, lang)}>{t(ui.copy, lang)}</button>
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
@@ -103,7 +125,7 @@ const sections = [
 
       <h3>{t(ui.software, lang)}</h3>
       <ul class="plain">
-        {software.map((s) => <li><a href={s.url}><strong>{s.name}</strong></a> — {t(s.text, lang)}</li>)}
+        {software.map((s) => <li><a href={s.url} {...ext}><strong>{s.name}</strong><NewTab lang={lang} /></a> — {t(s.text, lang)}</li>)}
       </ul>
     </section>
 
@@ -113,9 +135,9 @@ const sections = [
       <ul class="press">
         {press.map((p) => (
           <li>
-            <a href={p.url}>
+            <a href={p.url} {...ext}>
               <span class="outlet">{p.outlet} · <time datetime={p.date}>{fmtDay(p.date)}</time></span>
-              <span class="press-title">{p.title}</span>
+              <span class="press-title">{p.title}<NewTab lang={lang} /></span>
             </a>
           </li>
         ))}
@@ -125,10 +147,10 @@ const sections = [
       <ul class="talks">
         {talks.map((v) => (
           <li>
-            <a href={v.url}>
+            <a href={v.url} {...ext}>
               <img src={`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`} alt="" loading="lazy" width="320" height="180" />
               <span class="kind">{t(v.kind, lang)}</span>
-              <span class="talk-title">{t(v.title, lang)}</span>
+              <span class="talk-title">{t(v.title, lang)}<NewTab lang={lang} /></span>
             </a>
           </li>
         ))}
@@ -142,7 +164,7 @@ const sections = [
         {teaching.map((c) => (
           <li class="course">
             <div class="course-head">
-              {c.url ? <a href={c.url}>{t(c.title, lang)}</a> : <span>{t(c.title, lang)}</span>}
+              {c.url ? <a href={c.url} {...ext}>{t(c.title, lang)}<NewTab lang={lang} /></a> : <span>{t(c.title, lang)}</span>}
               <span class="period">{c.period.replace(/–\s*$/, lang === 'es' ? '– actualidad' : '– present')}</span>
             </div>
             <span class="muted">{t(c.where, lang)}</span>
@@ -161,8 +183,8 @@ const sections = [
       <ul class="plain">
         {writing.map((w) => (
           <li>
-            <a href={w.url}>{w.title}</a> <span class="muted">· {w.where}</span>
-            {w.code && <> · <a class="small" href={w.code}>{t(ui.code, lang)}</a></>}
+            <a href={w.url} {...ext}>{w.title}<NewTab lang={lang} /></a> <span class="muted">· {w.where}</span>
+            {w.code && <> · <a class="small" href={w.code} {...ext}>{t(ui.code, lang)}<NewTab lang={lang} /></a></>}
           </li>
         ))}
       </ul>
@@ -171,6 +193,25 @@ const sections = [
     <footer>© {new Date().getFullYear()} {profile.name}</footer>
   </main>
 </div>
+
+<script>
+  // Copiar BibTeX al portapapeles
+  document.querySelectorAll<HTMLButtonElement>('.cite .copy').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const code = btn.parentElement?.querySelector('code')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = btn.dataset.copied ?? label;
+        setTimeout(() => { btn.textContent = label; }, 1800);
+      } catch {
+        const range = document.createRange();
+        const node = btn.parentElement?.querySelector('code');
+        if (node) { range.selectNodeContents(node); getSelection()?.removeAllRanges(); getSelection()?.addRange(range); }
+      }
+    });
+  });
+</script>
 
 <style>
   .shell {
@@ -242,6 +283,22 @@ const sections = [
   .course .muted { font-size: 0.92rem; }
   .course-text { margin: 2px 0 0; font-size: 0.92rem; }
   .scholar { margin: 20px 0 0; font-size: 0.92rem; }
+  .pub-actions { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; }
+  .pub-actions details[open] { flex-basis: 100%; }
+  .pub-actions summary {
+    display: inline-block; cursor: pointer; list-style: none; user-select: none;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em; color: var(--accent);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 2px 10px;
+  }
+  .pub-actions summary::-webkit-details-marker { display: none; }
+  .pub-actions summary::after { content: ' ▾'; font-size: 0.7em; }
+  .pub-actions details[open] summary::after { content: ' ▴'; }
+  .pub-actions summary:hover, .pub-actions details[open] summary { background: var(--accent-soft); border-color: var(--accent); }
+  .abstract { margin: 10px 0 4px; font-size: 0.92rem; line-height: 1.6; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; }
+  .cite { position: relative; margin: 10px 0 4px; }
+  .cite pre { margin: 0; white-space: pre-wrap; word-break: break-word; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; padding-top: 40px; font-size: 0.78rem; line-height: 1.5; }
+  .cite .copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 0.78rem; font-weight: 500; color: var(--accent); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+  .cite .copy:hover { border-color: var(--accent); }
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { padding: 5px 0; }
 

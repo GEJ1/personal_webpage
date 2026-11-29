@@ -82,13 +82,23 @@ export const news = [
 ];
 
 // Papers publicados y preprints (con `preprint: true`). Se ordenan solos por año.
-export const publications: { year: number; title: string; authors: string; venue: string; url: string; preprint?: boolean }[] = [
+// `abstract` (en el idioma original) y `bibtex` alimentan los botones Resumen / Citar.
+export const publications: { year: number; title: string; authors: string; venue: string; url: string; preprint?: boolean; abstract?: string; bibtex?: string }[] = [
   {
     year: 2026,
     title: 'Machine learning based digital assessment of mild cognitive impairment using mouse trajectories during the trail making test',
     authors: 'G. E. Juantorena, G. Capelo, B. D. Leon Vallejos, A. Ibáñez, A. Petroni, W. Berrios, M. C. Fernández, J. E. Kamienkowski',
     venue: 'Scientific Reports',
     url: 'https://doi.org/10.1038/s41598-026-62955-9',
+    abstract: "One of the objectives of digital neuropsychology is to apply computational methods to improve the accuracy of traditional assessments. The Trail Making Test (TMT) is one of the most popular neuropsychological tests for executive functions assessment. Participants have to connect a sequence of items in order without lifting the pencil. In Part A (TMT-A) the items are identified with Arabic numerals. In Part B (TMT-B) they are identified with numbers and capital letters, and participants have to connect them in alternate order (1-A-2-B-…). We implemented a computerized TMT (cTMT) that preserves its original structure and records high-resolution mouse trajectories. Seventy-four older adults (41 with mild cognitive impairment and 33 healthy controls) completed the cTMT and a standard diagnostic battery. We also developed NeuroTask, a Python library that extracts features from cursor time series, including reaction times, speed and acceleration metrics, trajectory deviations, and state-based measures. We compared demographic, digital, and non-digital models using nested cross-validation and non-parametric permutation tests. Demographic models provided only modest discrimination (AUC = 0.56). Digital mouse features improved performance (AUC = 0.67), and combining them with demographics reached an AUC of 0.70, which approached the performance of the neuropsychological battery used to define the diagnosis (AUC = 0.76). In complementary regression analyses with digital plus demographic features, we obtained significant predictions for four out of seven target scores: MMSE, Digit Symbol, TMT-A and TMT-B. These results indicate that fine-grained mouse-movement features from the cTMT provide useful information for classifying mild cognitive impairment and for predicting multiple neuropsychological scores.",
+    bibtex: `@article{juantorena2026mouse,
+  title     = {Machine learning based digital assessment of mild cognitive impairment using mouse trajectories during the trail making test},
+  author    = {Juantorena, Gustavo E. and Capelo, Gianluca and Leon Vallejos, Betsabe D. and Ibáñez, Agustín and Petroni, Agustín and Berrios, Waleska and Fernández, María Cecilia and Kamienkowski, Juan E.},
+  journal   = {Scientific Reports},
+  volume    = {16},
+  year      = {2026},
+  doi       = {10.1038/s41598-026-62955-9}
+}`,
   },
   {
     year: 2026,
@@ -96,6 +106,16 @@ export const publications: { year: number; title: string; authors: string; venue
     authors: 'G. L. Verón, G. E. Juantorena, G. Keller, L. Crivelli, J. E. Kamienkowski',
     venue: "Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring",
     url: 'https://doi.org/10.1002/dad2.70238',
+    abstract: "Alzheimer's disease (AD) pathology begins years before symptoms emerge, making early detection essential. Eye tracking offers a rapid, non‐invasive means of identifying early cognitive decline through oculomotor disturbances. This Preferred Reporting Items for Systematic Reviews and Meta‐Analyses (PRISMA)‐ and Population, Intervention, Comparison, and Outcome (PICO)‐guided systematic review evaluated studies from PubMed, ACM Digital Library, and Google Scholar on eye tracking in mild cognitive impairment (MCI), AD, and related dementias. Seventy‐one studies met the inclusion criteria. Antisaccade tasks consistently distinguished AD and MCI from healthy controls, with impaired accuracy, longer latencies, and reduced gain. Non‐saccadic paradigms (e.g., visual search, free viewing) indicated diminished exploratory behavior in AD, with mixed findings in MCI. A major limitation was the lack of cohorts defined by current biological criteria, hindering clinical translation. In a subset, classical machine‐learning (ML) models and deep neural networks reported accuracies of 0.72 to 0.97. Overall, antisaccade tasks show strong promise for early AD screening; future work should adopt biologically defined cohorts and scalable, accessible eye‐tracking technologies.",
+    bibtex: `@article{veron2026eyetracking,
+  title     = {Eye tracking as a diagnostic tool in Alzheimer's disease, mild cognitive impairment, and related dementias: a systematic review},
+  author    = {Verón, Gustavo Luis and Juantorena, Gustavo Ezequiel and Keller, Greta and Crivelli, Lucía and Kamienkowski, Juan Esteban},
+  journal   = {Alzheimer's \\& Dementia: Diagnosis, Assessment \\& Disease Monitoring},
+  volume    = {18},
+  number    = {1},
+  year      = {2026},
+  doi       = {10.1002/dad2.70238}
+}`,
   },
   {
     year: 2025,
@@ -103,6 +123,15 @@ export const publications: { year: number; title: string; authors: string; venue
     authors: 'G. E. Juantorena, L. Gauder, P. Laciana, L. Ferrer, J. E. Kamienkowski',
     venue: 'ASAID 2025 · Argentine Symposium on Artificial Intelligence and Data Science (JAIIO 54)',
     url: 'https://sedici.unlp.edu.ar/handle/10915/190592',
+    abstract: "We introduce DataPruebas, a user-friendly platform developed in Spanish, designed to streamline scientific data collection. The platform leverages public interest in contributing to scientific research. Participants can register, browse, and participate in various experiments either online with instant access or asynchronously through a flexible scheduling system. For researchers, the platform simplifies the process of uploading experimental protocols and specifying participant criteria based on demographic variables such as age, place of birth, and other relevant characteristics. It is compatible with multiple open-source experiment frameworks, including PsychoPy, jsPsych, and lab.js, allowing researchers to integrate existing paradigms with minimal adaptation. This flexibility makes it easy to migrate previously developed experiments or design new ones using familiar tools. The platform has already been utilised to collect data on decision-making, attention, memory, and survey-based studies, among others. In addition to supporting traditional behavioral experiments, DataPruebas is designed to facilitate the creation of high-quality datasets for machine learning research. It enables the collection of diverse data modalities, including audio recordings, webcam-based eye tracking, and mouse trajectories, allowing researchers to build multimodal datasets tailored to real-world applications.",
+    bibtex: `@inproceedings{juantorena2025datapruebas,
+  title     = {DataPruebas: An Online Platform for Data Collection},
+  author    = {Juantorena, Gustavo E. and Gauder, Lara and Laciana, Pablo and Ferrer, Luciana and Kamienkowski, Juan E.},
+  booktitle = {Simposio Argentino de Inteligencia Artificial y Ciencia de Datos (ASAID 2025), JAIIO 54},
+  year      = {2025},
+  issn      = {2451-7496},
+  url       = {https://sedici.unlp.edu.ar/handle/10915/190592}
+}`,
   },
   {
     year: 2024,
@@ -110,6 +139,16 @@ export const publications: { year: number; title: string; authors: string; venue
     authors: 'G. Juantorena, W. Berrios, M. C. Fernández, A. Ibáñez, A. Petroni, J. E. Kamienkowski',
     venue: 'ETRA 2024 · ACM Symposium on Eye Tracking Research and Applications',
     url: 'https://dl.acm.org/doi/10.1145/3649902.3655648',
+    abstract: "We introduce a novel application of a computerized version of the Trail Making Test (c-TMT), designed to track hand and eye movements during multiple trials to tackle the main limitations of the classic pen-and-pencil version. Adults with mild cognitive impairment (MCI) and a matched control group were studied to obtain fine-grained metrics during the task. Statistically significant differences between groups were found in the scanpath length, while more traditional measures, such as time to complete trials, were not discriminative. We advocate for using new complementary measurements and digital tools in neuropsychology to improve the precision of neuropsychological tests.",
+    bibtex: `@inproceedings{juantorena2024etra,
+  title     = {Enhancing Cognitive Assessment: Integrating Hand and Eye Tracking in the Digital Trail-Making Test for Mild Cognitive Impairment},
+  author    = {Juantorena, Gustavo and Berrios, Waleska and Fernández, María Cecilia and Ibáñez, Agustín and Petroni, Agustín and Kamienkowski, Juan E.},
+  booktitle = {Proceedings of the 2024 Symposium on Eye Tracking Research and Applications (ETRA '24)},
+  pages     = {1--3},
+  year      = {2024},
+  publisher = {ACM},
+  doi       = {10.1145/3649902.3655648}
+}`,
   },
   {
     year: 2023,
@@ -117,6 +156,14 @@ export const publications: { year: number; title: string; authors: string; venue
     authors: 'G. E. Juantorena, F. Figari, A. Petroni, J. E. Kamienkowski',
     venue: 'bioRxiv',
     url: 'https://www.biorxiv.org/content/10.1101/2023.07.11.548447v1.abstract',
+    abstract: "Over the last years, several developments of remote webcam-based eye tracking (ET) prototypes have emerged, testing their feasibility and potential for web-based experiments. This growing interest is mainly explained by the possibility to perform tasks remotely, which allows the study of larger and hard-to-reach populations and potential applications in telemedicine. Nevertheless, a decrease in the quality of the camera and a noisier environment bring new implementation challenges. In this study, we present a new prototype of remote webcam-based ET. First, we introduced improvements to the state-of-the-art remote ET prototypes for cognitive and clinical tasks, e.g. without the necessity of constant mouse interactions. Second, we assessed its spatiotemporal resolution and its reliability within an experiment. Third, we ran a classical experiment, the anti-saccade task, to assess its functionality and limitations. This cognitive test compares horizontal eye movements toward (pro-saccades) or away from (anti-saccades) a target, as a measure of inhibitory control. Our results replicated previous findings obtained with high-quality laboratory ETs. Briefly, higher error rates in anti-saccades compared to pro-saccades were observed, and incorrect responses presented faster reaction times. Our web-ET prototype showed a stable calibration over time and performed well in a classic cognitive experiment. Finally, we discussed the potential of this prototype for clinical applications and its limitations for experimental use.",
+    bibtex: `@article{juantorena2023webet,
+  title     = {Web-based eye-tracking for remote cognitive assessments: The anti-saccade task as a case study},
+  author    = {Juantorena, Gustavo E. and Figari, Francisco and Petroni, Agustín and Kamienkowski, Juan E.},
+  journal   = {bioRxiv},
+  year      = {2023},
+  doi       = {10.1101/2023.07.11.548447}
+}`,
     preprint: true,
   },
   {
@@ -125,6 +172,14 @@ export const publications: { year: number; title: string; authors: string; venue
     authors: 'G. E. Juantorena, G. Capelo, J. E. Kamienkowski',
     venue: 'bioRxiv',
     url: 'https://www.biorxiv.org/content/10.1101/2026.08.04.742901v1',
+    abstract: "The Trail-Making Test (TMT) is a widely used neuropsychological assessment designed to evaluate executive functions, which are critical for complex cognitive processes. Traditionally administered via pencil and paper, the TMT exhibits high sensitivity but low specificity. To cope with this deficit, we have implemented a computerized version of the TMT (cTMT), and validated with other standardized tests to measure different executive functions, such as the Change Detection Task for visual working memory, and Go/No-Go and Stop-Signal Tasks for inhibitory control. Moreover, to make these experiments accessible to different populations, a web platform was developed, where we collected data from over 300 participants performing the four tasks. Based on the trajectory of the cursor on the cTMT, several attributes were extracted to represent their performance on the cTMT. These attributes were used to predict the executive function capabilities, such as working memory or inhibitory control, measured by the other three specific tasks. We achieved significant predictions on the individual differences in executive functions in the general population. These results pave the way to expand this methodology for the early detection of neurodegenerative diseases associated with executive functions, such as Alzheimer's and other related dementias, using remote technologies.",
+    bibtex: `@article{juantorena2026beyond,
+  title     = {Beyond completion time: predicting individual differences in executive functions using cursor trajectory features in an online Trail Making Test},
+  author    = {Juantorena, Gustavo E. and Capelo, Gianluca and Kamienkowski, Juan E.},
+  journal   = {bioRxiv},
+  year      = {2026},
+  doi       = {10.1101/2026.08.04.742901}
+}`,
     preprint: true,
   },
   {
@@ -133,6 +188,17 @@ export const publications: { year: number; title: string; authors: string; venue
     authors: 'I. Linari, G. E. Juantorena, A. Ibáñez, A. Petroni, J. E. Kamienkowski',
     venue: 'Scientific Reports',
     url: 'https://www.nature.com/articles/s41598-022-16431-9',
+    abstract: "The Trail Making Test (TMT) is one of the most popular neuropsychological tests for executive functions (EFs) assessment. It presents several strengths: it is sensitive to executive dysfunction, it is easy to understand, and has a short administration. However, it has important limitations. First, the underlying EFs articulated during the task are not well discriminated, which makes it a test with low specificity. Second, the pen-and-paper version presents one trial per condition which introduces high variability. Third, only the total time is quantified, which does not allow for a detailed analysis. Fourth, it has a fixed spatial configuration per condition. We designed a computerised version of the TMT to overcome its main limitations and evaluated it in a group of neurotypical adults. Eye and hand positions are measured with high resolution over several trials, and spatial configuration is controlled. Our results showed a very similar performance profile compared to the traditional TMT. Moreover, it revealed differences in eye movements between parts A and B. Most importantly, based on hand and eye movements, we found an internal working memory measure that showed an association to a validated working memory task. Additionally, we proposed another internal measure as a potential marker of inhibitory control. Our results showed that EFs can be studied in more detail using traditional tests combined with powerful digital setups. The cTMT showed potential use in older adult populations and patients with EFs disorders.",
+    bibtex: `@article{linari2022unveiling,
+  title     = {Unveiling Trail Making Test: visual and manual trajectories indexing multiple executive processes},
+  author    = {Linari, Ignacio and Juantorena, Gustavo E. and Ibáñez, Agustín and Petroni, Agustín and Kamienkowski, Juan E.},
+  journal   = {Scientific Reports},
+  volume    = {12},
+  number    = {1},
+  pages     = {14265},
+  year      = {2022},
+  doi       = {10.1038/s41598-022-16431-9}
+}`,
   },
 ];
 // Cómo aparece mi nombre en la lista de autores (se resalta en negrita)
@@ -241,6 +307,10 @@ export const ui = {
   news: { en: 'News', es: 'Novedades' },
   publications: { en: 'Publications', es: 'Publicaciones' },
   previously: { en: 'Previously', es: 'Antes' },
+  abstract: { en: 'Abstract', es: 'Resumen' },
+  cite: { en: 'Cite', es: 'Citar' },
+  copy: { en: 'Copy BibTeX', es: 'Copiar BibTeX' },
+  copied: { en: 'Copied ✓', es: 'Copiado ✓' },
   preprints: { en: 'Preprints', es: 'Preprints' },
   scholarAll: { en: 'Full list, including conference abstracts, on Google Scholar →', es: 'Lista completa, con resúmenes de congresos, en Google Scholar →' },
   courses: { en: 'Courses', es: 'Cursos' },

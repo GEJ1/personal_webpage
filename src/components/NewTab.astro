@@ -1,0 +1,7 @@
+---
+// Marca visual y aviso para lectores de pantalla de que el link abre en una pestaña nueva.
+import type { Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<span class="ext" aria-hidden="true">↗</span><span class="sr-only">{lang === 'es' ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)'}</span>

@@ -67,5 +67,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
   img { max-width: 100%; display: block; }
+  .ext { display: inline-block; margin-left: 0.2em; font-size: 0.8em; opacity: 0.55; text-decoration: none; }
+  a:hover .ext { opacity: 1; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 </style>
