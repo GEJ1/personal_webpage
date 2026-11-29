@@ -22,7 +22,6 @@ const boldSelf = (authors: string) => authors.replace(selfAuthor, (m) => `<stron
 const [user, domain] = profile.email.split('@');
 // El mail no va literal en el HTML: se guarda invertido y se arma con JS al cargar (anti-scraping).
 const rev = (x: string) => [...x].reverse().join('');
-const [dName, dTld] = domain.split('.');
 // Contenido externo que se consulta: abre en pestaña nueva
 const ext = { target: '_blank', rel: 'noopener' };
 
@@ -48,10 +47,7 @@ const sections = [
 
     <ul class="links">
       {profile.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
-      <li class="mail">
-        <a class="mail-link" href="#" data-u={rev(user)} data-d={rev(domain)}>Email</a>
-        <noscript>{user} [at] {dName} [dot] {dTld}</noscript>
-      </li>
+      <li class="mail" hidden><a class="mail-link" href="#" data-u={rev(user)} data-d={rev(domain)}>Email</a></li>
     </ul>
   </aside>
 
@@ -216,6 +212,7 @@ const sections = [
     const addr = `${r(a.dataset.u)}@${r(a.dataset.d)}`;
     a.href = `mailto:${addr}`;
     a.textContent = addr;
+    a.closest('li')?.removeAttribute('hidden');
   });
 
   // Copiar BibTeX al portapapeles
