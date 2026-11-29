@@ -34,7 +34,7 @@ const sections = [
     <img class="photo" src={profile.photo} alt={profile.name} width="160" height="160" />
     <h1 class="name">{profile.name}</h1>
     <p class="role">{t(profile.role, lang)}<br /><span>{profile.affiliation}</span></p>
-    <p class="degree">{t(profile.degree, lang)}</p>
+    <p class="degree">{profile.degrees.map((d) => <span>{t(d, lang)}</span>)}</p>
 
     <nav class="toc" aria-label="Sections">
       {sections.map(([id, label]) => <a href={`#${id}`}>{t(label, lang)}</a>)}
@@ -188,6 +188,8 @@ const sections = [
   .role { margin: 0 0 6px; font-weight: 500; }
   .role span { font-weight: 400; color: var(--muted); }
   .degree { margin: 0 0 24px; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+  .degree span { display: block; }
+  .degree span + span { margin-top: 6px; }
   .toc { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
   .toc a { color: var(--ink); font-size: 0.92rem; padding: 2px 0; }
   .toc a:hover { color: var(--accent); text-decoration: none; }

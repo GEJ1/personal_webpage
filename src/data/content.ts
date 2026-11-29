@@ -13,7 +13,10 @@ export const profile = {
   photo: '/gus.jpg',
   role: { en: 'Technical Project Manager', es: 'Technical Project Manager' },
   affiliation: 'LIAA · ICC (UBA–CONICET)',
-  degree: { en: 'PhD in Computer Science, Universidad de Buenos Aires', es: 'Doctor en Ciencias de la Computación, Universidad de Buenos Aires' },
+  degrees: [
+    { en: 'PhD in Computer Science, UBA', es: 'Doctor en Ciencias de la Computación, UBA' },
+    { en: 'Licentiate in Biological Sciences (Neuroscience), UBA', es: 'Licenciado en Ciencias Biológicas (orientación Neurociencias), UBA' },
+  ],
   email: 'gjuantorena@gmail.com',
   links: [
     { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=gcAKY2IAAAAJ' },
