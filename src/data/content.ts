@@ -83,7 +83,7 @@ export const news = [
 
 // Papers publicados y preprints (con `preprint: true`). Se ordenan solos por año.
 // `abstract` (en el idioma original) y `bibtex` alimentan los botones Resumen / Citar.
-export const publications: { year: number; title: string; authors: string; venue: string; url: string; preprint?: boolean; abstract?: string; bibtex?: string }[] = [
+export const publications: { year: number; title: string; authors: string; venue: string; url: string; preprint?: boolean; note?: Text; abstract?: string; bibtex?: string }[] = [
   {
     year: 2026,
     title: 'Machine learning based digital assessment of mild cognitive impairment using mouse trajectories during the trail making test',
@@ -185,7 +185,8 @@ export const publications: { year: number; title: string; authors: string; venue
   {
     year: 2022,
     title: 'Unveiling Trail Making Test: visual and manual trajectories indexing multiple executive processes',
-    authors: 'I. Linari, G. E. Juantorena, A. Ibáñez, A. Petroni, J. E. Kamienkowski',
+    authors: 'I. Linari*, G. E. Juantorena*, A. Ibáñez, A. Petroni, J. E. Kamienkowski',
+    note: { en: '* Equal contribution (shared first authorship)', es: '* Primera autoría compartida' },
     venue: 'Scientific Reports',
     url: 'https://www.nature.com/articles/s41598-022-16431-9',
     abstract: "The Trail Making Test (TMT) is one of the most popular neuropsychological tests for executive functions (EFs) assessment. It presents several strengths: it is sensitive to executive dysfunction, it is easy to understand, and has a short administration. However, it has important limitations. First, the underlying EFs articulated during the task are not well discriminated, which makes it a test with low specificity. Second, the pen-and-paper version presents one trial per condition which introduces high variability. Third, only the total time is quantified, which does not allow for a detailed analysis. Fourth, it has a fixed spatial configuration per condition. We designed a computerised version of the TMT to overcome its main limitations and evaluated it in a group of neurotypical adults. Eye and hand positions are measured with high resolution over several trials, and spatial configuration is controlled. Our results showed a very similar performance profile compared to the traditional TMT. Moreover, it revealed differences in eye movements between parts A and B. Most importantly, based on hand and eye movements, we found an internal working memory measure that showed an association to a validated working memory task. Additionally, we proposed another internal measure as a potential marker of inhibitory control. Our results showed that EFs can be studied in more detail using traditional tests combined with powerful digital setups. The cTMT showed potential use in older adult populations and patients with EFs disorders.",
@@ -202,7 +203,7 @@ export const publications: { year: number; title: string; authors: string; venue
   },
 ];
 // Cómo aparece mi nombre en la lista de autores (se resalta en negrita)
-export const selfAuthor = /G\.( E\.)? Juantorena/;
+export const selfAuthor = /G\.( E\.)? Juantorena\*?/;
 
 export const software = [
   {
