@@ -101,8 +101,8 @@ export const publications: { year: number; title: string; authors: string; venue
     year: 2025,
     title: 'DataPruebas: An Online Platform for Data Collection',
     authors: 'G. E. Juantorena, L. Gauder, P. Laciana, L. Ferrer, J. E. Kamienkowski',
-    venue: 'ASAID 2025 · Argentine Symposium on Artificial Intelligence and Data Science (JAIIO)',
-    url: 'https://doi.org/10.31234/osf.io/hmz54_v1',
+    venue: 'ASAID 2025 · Argentine Symposium on Artificial Intelligence and Data Science (JAIIO 54)',
+    url: 'https://sedici.unlp.edu.ar/handle/10915/190592',
   },
   {
     year: 2024,
@@ -139,6 +139,11 @@ export const publications: { year: number; title: string; authors: string; venue
 export const selfAuthor = /G\.( E\.)? Juantorena/;
 
 export const software = [
+  {
+    name: 'DataPruebas',
+    url: 'https://datapruebas.org/',
+    text: { en: 'Online platform for collecting behavioral and cognitive data.', es: 'Plataforma en línea para la recolección de datos conductuales y cognitivos.' },
+  },
   {
     name: 'pyxations',
     url: 'https://github.com/NeuroLIAA/pyxations',
