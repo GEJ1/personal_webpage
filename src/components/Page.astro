@@ -1,7 +1,7 @@
 ---
 import {
   type Lang, t, profile, about, current, previous, news, publications, selfAuthor,
-  software, press, talks, teaching, supervision, writing, ui,
+  software, press, talks, teaching, supervision, jury, activities, writing, ui,
 } from '../data/content';
 import NewTab from './NewTab.astro';
 
@@ -176,6 +176,14 @@ const sections = [
       <h3>{t(ui.supervision, lang)}</h3>
       <ul class="plain">
         {supervision.map((x) => <li><strong>{x.student}</strong> — <em>{t(x.title, lang)}</em> <span class="muted">· {t(x.status, lang)}</span></li>)}
+      </ul>
+      <h3>{t(ui.jury, lang)}</h3>
+      <ul class="plain">
+        {jury.map((x) => <li><strong>{x.student}</strong> — <em>{x.title}</em> <span class="muted">· {t(x.degree, lang)}, {x.year}</span></li>)}
+      </ul>
+      <h3>{t(ui.activities, lang)}</h3>
+      <ul class="plain">
+        {activities.map((x) => <li><span set:html={t(x.text, lang)} /> <span class="muted">· {typeof x.year === 'string' && lang === 'en' ? x.year.replace(' y ', ' and ') : x.year}</span></li>)}
       </ul>
     </section>
 

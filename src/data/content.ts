@@ -42,7 +42,7 @@ export const about: Text[] = [
 // Lo que estoy haciendo ahora (sección destacada)
 export const current = {
   title: { en: 'Technology for educational assessment', es: 'Tecnología para la evaluación educativa' },
-  role: { en: 'Technical Project Manager · LIAA', es: 'Technical Project Manager · LIAA' },
+  role: { en: 'Technical Project Manager · Laboratory of Applied Artificial Intelligence (LIAA)', es: 'Technical Project Manager · Laboratorio de Inteligencia Artificial Aplicada (LIAA)' },
   period: { en: 'Apr 2026 – present', es: 'abr. 2026 – actualidad' },
   body: [
     {
@@ -225,6 +225,19 @@ export const supervision: { student: string; title: Text; status: Text }[] = [
   { student: 'Gianluca Capelo', title: 'Predicción de funciones ejecutivas con aprendizaje automático: Estudios de caso en cohortes online y contexto clínico presencial', status: { en: 'defended 2026', es: 'defendida en 2026' } },
 ];
 
+// Jurado de tesis (títulos tal como figuran en el CV)
+export const jury: { student: string; title: string; degree: Text; year: number }[] = [
+  { student: 'Nicolás Kossacoff', title: 'Modelos secuenciales en prevención de fraude', degree: { en: "M.Sc. in Data Science, Universidad de San Andrés", es: 'Maestría en Ciencia de Datos, Universidad de San Andrés' }, year: 2026 },
+  { student: 'Sebastián Cantini Budden', title: 'Procesamiento del lenguaje durante la lectura y los impactos de la fatiga', degree: { en: 'B.Sc. in Computer Science, UBA', es: 'Lic. en Ciencias de la Computación, UBA' }, year: 2025 },
+  { student: 'Sofía Milena Goldberg', title: 'Aplicación de embeddings de BERT para detección automática de Alzheimer', degree: { en: 'B.Sc. in Computer Science, UBA', es: 'Lic. en Ciencias de la Computación, UBA' }, year: 2025 },
+];
+
+// Otras actividades académicas
+export const activities: { text: Text; year: number | string }[] = [
+  { text: { en: '<strong>Poster session judge</strong> — <em>Second South American NLP School: Natural Language Processing and AI in South America</em>, Ciudad Universitaria, Buenos Aires', es: '<strong>Jurado de la sesión de pósters</strong> — <em>Second South American NLP School: Natural Language Processing and AI in South America</em>, Ciudad Universitaria, Buenos Aires' }, year: 2026 },
+  { text: { en: '<strong>Organizing team</strong> — Machine Learning competitions of the Escuela de Ciencias Informáticas (ECI), Department of Computer Science, FCEyN-UBA', es: '<strong>Parte de la organización</strong> — Competencias de Machine Learning de la Escuela de Ciencias Informáticas (ECI), Departamento de Computación, FCEyN-UBA' }, year: '2022, 2023 y 2024' },
+];
+
 export const press = [
   {
     outlet: 'Infobae',
@@ -315,6 +328,8 @@ export const ui = {
   preprints: { en: 'Preprints', es: 'Preprints' },
   scholarAll: { en: 'Full list, including conference abstracts, on Google Scholar →', es: 'Lista completa, con resúmenes de congresos, en Google Scholar →' },
   courses: { en: 'Courses', es: 'Cursos' },
+  jury: { en: 'Thesis committee member', es: 'Jurado de tesis' },
+  activities: { en: 'Other academic activities', es: 'Otras actividades académicas' },
   supervision: { en: 'Thesis co-supervision · B.Sc. in Computer Science, UBA', es: 'Co-dirección de tesis · Lic. en Ciencias de la Computación, UBA' },
   software: { en: 'Software', es: 'Software' },
   press: { en: 'In the press', es: 'En los medios' },
