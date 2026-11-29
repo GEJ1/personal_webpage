@@ -124,6 +124,7 @@ export const talks = [
 ];
 
 export const teaching = [
+  { title: { en: 'Machine Learning module, Neurodiplomatura', es: 'Módulo de Machine Learning, Neurodiplomatura' }, where: 'Neurotransmitiendo · 2026', url: 'https://github.com/GEJ1/curso-ml-neurotransmitiendo' },
   { title: { en: 'Analysis and visualization with Python for Neuroscience', es: 'Análisis y visualización con Python para Neurociencias' }, where: 'SAN 2022', url: 'https://github.com/gastonbujia/curso-visualizacion-datos-SAN-2022' },
   { title: { en: 'Web scraping with Python', es: 'Web scraping con Python' }, where: 'freeCodeCamp', url: 'https://github.com/GEJ1/web_scraping_freecodecamp' },
   { title: { en: 'Python automation', es: 'Automatización con Python' }, where: 'YouTube', url: 'https://youtu.be/IRGrqXHDMxM' },
