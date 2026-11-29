@@ -144,10 +144,10 @@ export const software = [
 ];
 
 // Tesis de grado co-dirigidas (Lic. en Ciencias de la Computación, UBA)
-export const supervision = [
-  { student: 'Francisco Figari', title: { en: 'Applicability of remote web eye tracking to neuropsychological diagnosis', es: 'Aplicabilidad de eye tracking web remoto al diagnóstico neuropsicológico' }, status: { en: 'defended 2022', es: 'defendida en 2022' } },
-  { student: 'Agustín Penas', title: { en: 'Automatic detection of eye-tracking events', es: 'Detección automática de eventos de eye tracking' }, status: { en: 'defended 2026', es: 'defendida en 2026' } },
-  { student: 'Gianluca Capelo', title: { en: 'Predicting individual differences in executive functions with machine learning', es: 'Predicción de diferencias individuales en funciones ejecutivas mediante machine learning' }, status: { en: 'defended 2026', es: 'defendida en 2026' } },
+export const supervision: { student: string; title: Text; status: Text }[] = [
+  { student: 'Francisco Figari', title: 'Aplicabilidad de eye tracking web remoto al diagnóstico de condiciones neuropsicológicas', status: { en: 'defended 2022', es: 'defendida en 2022' } },
+  { student: 'Agustín Penas', title: 'Eye-tracking remoto: Detección automática de eventos y mejoras en la performance', status: { en: 'defended 2026', es: 'defendida en 2026' } },
+  { student: 'Gianluca Capelo', title: 'Predicción de funciones ejecutivas con aprendizaje automático: Estudios de caso en cohortes online y contexto clínico presencial', status: { en: 'defended 2026', es: 'defendida en 2026' } },
 ];
 
 export const press = [
