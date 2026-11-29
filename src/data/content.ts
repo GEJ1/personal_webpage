@@ -16,6 +16,7 @@ export const profile = {
   degree: { en: 'PhD in Computer Science, Universidad de Buenos Aires', es: 'Doctor en Ciencias de la Computación, Universidad de Buenos Aires' },
   email: 'gjuantorena@gmail.com',
   links: [
+    { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=gcAKY2IAAAAJ' },
     { label: 'GitHub', url: 'https://github.com/GEJ1' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gustavo-juantorena-1674b2a4/' },
     { label: 'Substack', url: 'https://gustavojuantorena.substack.com' },
@@ -52,20 +53,53 @@ export const current = {
   ] as Text[],
 };
 
+// Experiencia previa en educación (se muestra debajo del trabajo actual)
+export const previous = [
+  {
+    title: { en: 'Early warning system for school dropout', es: 'Sistema de Alerta Temprana de abandono escolar' },
+    where: { en: 'Data Scientist · CAF – Development Bank of Latin America', es: 'Científico de datos · CAF – Banco de Desarrollo de América Latina y el Caribe' },
+    period: '2021 – 2022',
+    text: {
+      en: 'Designed and implemented a machine learning early warning system for secondary school dropout in the province of Mendoza, built on its education management system (GEM).',
+      es: 'Diseño e implementación de un sistema de alerta temprana basado en machine learning para prevenir el abandono en la secundaria en la provincia de Mendoza, sobre su sistema de gestión educativa (GEM).',
+    },
+    links: [
+      { label: { en: 'CAF report', es: 'Informe de CAF' }, url: 'https://scioteca.caf.com/handle/123456789/2166' },
+      { label: { en: 'Press', es: 'Prensa' }, url: 'https://www.mendozapost.com/sociedad/la-ia-detecto-que-estudiantes-de-mendoza-estan-en-alto-riesgo-de-abandonar/' },
+    ],
+  },
+];
+
 export const news = [
   { date: '2026-11', text: { en: 'Our mouse-based screening for mild cognitive impairment was covered by <a href="#media">CONICET and Infobae</a>.', es: 'Nuestro screening de deterioro cognitivo leve basado en el mouse salió en <a href="#media">CONICET e Infobae</a>.' } },
   { date: '2026-10', text: { en: 'Defended my PhD in Computer Science (UBA) with highest honors.', es: 'Defendí mi doctorado en Ciencias de la Computación (UBA), con calificación Sobresaliente.' } },
   { date: '2026-07', text: { en: 'New paper in <em>Scientific Reports</em> on detecting MCI from mouse trajectories.', es: 'Nuevo paper en <em>Scientific Reports</em> sobre detección de DCL a partir de trayectorias del mouse.' } },
   { date: '2026-04', text: { en: 'Started as Technical Project Manager for educational assessment projects at LIAA.', es: 'Empecé como Technical Project Manager de proyectos de evaluación educativa en el LIAA.' } },
+  { date: '2024-05', text: { en: 'Visiting PhD student at the Global Brain Health Institute, Trinity College Dublin, where I presented my work.', es: 'Estadía como doctorando visitante en el Global Brain Health Institute del Trinity College Dublin, donde presenté mi trabajo.' } },
 ];
 
-export const publications = [
+// Papers publicados y preprints (con `preprint: true`). Se ordenan solos por año.
+export const publications: { year: number; title: string; authors: string; venue: string; url: string; preprint?: boolean }[] = [
   {
     year: 2026,
     title: 'Machine learning based digital assessment of mild cognitive impairment using mouse trajectories during the trail making test',
     authors: 'G. E. Juantorena, G. Capelo, B. D. Leon Vallejos, A. Ibáñez, A. Petroni, W. Berrios, M. C. Fernández, J. E. Kamienkowski',
     venue: 'Scientific Reports',
     url: 'https://doi.org/10.1038/s41598-026-62955-9',
+  },
+  {
+    year: 2026,
+    title: "Eye tracking as a diagnostic tool in Alzheimer's disease, mild cognitive impairment, and related dementias: a systematic review",
+    authors: 'G. L. Verón, G. E. Juantorena, G. Keller, L. Crivelli, J. E. Kamienkowski',
+    venue: "Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring",
+    url: 'https://doi.org/10.1002/dad2.70238',
+  },
+  {
+    year: 2025,
+    title: 'DataPruebas: An Online Platform for Data Collection',
+    authors: 'G. E. Juantorena, L. Gauder, P. Laciana, L. Ferrer, J. E. Kamienkowski',
+    venue: 'ASAID 2025 · Argentine Symposium on Artificial Intelligence and Data Science (JAIIO)',
+    url: 'https://doi.org/10.31234/osf.io/hmz54_v1',
   },
   {
     year: 2024,
@@ -78,8 +112,17 @@ export const publications = [
     year: 2023,
     title: 'Web-based eye-tracking for remote cognitive assessments: The anti-saccade task as a case study',
     authors: 'G. E. Juantorena, F. Figari, A. Petroni, J. E. Kamienkowski',
-    venue: 'bioRxiv (preprint)',
+    venue: 'bioRxiv',
     url: 'https://www.biorxiv.org/content/10.1101/2023.07.11.548447v1.abstract',
+    preprint: true,
+  },
+  {
+    year: 2026,
+    title: 'Beyond completion time: predicting individual differences in executive functions using cursor trajectory features in an online Trail Making Test',
+    authors: 'G. E. Juantorena, G. Capelo, J. E. Kamienkowski',
+    venue: 'bioRxiv',
+    url: 'https://www.biorxiv.org/content/10.1101/2026.08.04.742901v1',
+    preprint: true,
   },
   {
     year: 2022,
@@ -100,6 +143,13 @@ export const software = [
   },
 ];
 
+// Tesis de grado co-dirigidas (Lic. en Ciencias de la Computación, UBA)
+export const supervision = [
+  { student: 'Francisco Figari', title: { en: 'Applicability of remote web eye tracking to neuropsychological diagnosis', es: 'Aplicabilidad de eye tracking web remoto al diagnóstico neuropsicológico' }, status: { en: 'defended 2022', es: 'defendida en 2022' } },
+  { student: 'Agustín Penas', title: { en: 'Automatic detection of eye-tracking events', es: 'Detección automática de eventos de eye tracking' }, status: { en: 'defended 2026', es: 'defendida en 2026' } },
+  { student: 'Gianluca Capelo', title: { en: 'Predicting individual differences in executive functions with machine learning', es: 'Predicción de diferencias individuales en funciones ejecutivas mediante machine learning' }, status: { en: 'defended 2026', es: 'defendida en 2026' } },
+];
+
 export const press = [
   {
     outlet: 'Infobae',
@@ -113,6 +163,12 @@ export const press = [
     title: 'Una IA podría detectar los primeros signos de deterioro cognitivo a partir del movimiento del mouse',
     url: 'https://www.conicet.gov.ar/una-ia-que-podria-detectar-los-primeros-signos-de-deterioro-cognitivo-a-partir-del-movimiento-del-mouse/',
   },
+  {
+    outlet: 'Mendoza Post',
+    date: '2024-08-13',
+    title: 'La IA detectó alto riesgo de abandono escolar en estudiantes de Mendoza',
+    url: 'https://www.mendozapost.com/sociedad/la-ia-detecto-que-estudiantes-de-mendoza-estan-en-alto-riesgo-de-abandonar/',
+  },
 ];
 
 // Podcasts, entrevistas y charlas (YouTube: la miniatura se arma sola con el id)
@@ -123,11 +179,39 @@ export const talks = [
   { youtube: 'KP-okY7gt5c', kind: { en: 'Interview', es: 'Entrevista' }, title: { en: 'From Neuroscience to Data Science', es: 'De la neurociencia a la ciencia de datos' }, url: 'https://youtu.be/KP-okY7gt5c' },
 ];
 
-export const teaching = [
-  { title: { en: 'Machine Learning module, Neurodiplomatura', es: 'Módulo de Machine Learning, Neurodiplomatura' }, where: 'Neurotransmitiendo · 2026', url: 'https://github.com/GEJ1/curso-ml-neurotransmitiendo' },
-  { title: { en: 'Analysis and visualization with Python for Neuroscience', es: 'Análisis y visualización con Python para Neurociencias' }, where: 'SAN 2022', url: 'https://github.com/gastonbujia/curso-visualizacion-datos-SAN-2022' },
-  { title: { en: 'Web scraping with Python', es: 'Web scraping con Python' }, where: 'freeCodeCamp', url: 'https://github.com/GEJ1/web_scraping_freecodecamp' },
-  { title: { en: 'Python automation', es: 'Automatización con Python' }, where: 'YouTube', url: 'https://youtu.be/IRGrqXHDMxM' },
+// Docencia: `url` es opcional (material, repo o video del curso)
+export const teaching: { title: Text; where: Text; period: string; url?: string; text?: Text }[] = [
+  {
+    title: { en: 'Machine Learning, Diploma in Cognitive Neuroscience', es: 'Machine Learning, Diplomatura en Neurociencias Cognitivas' },
+    where: 'Neurotransmitiendo', period: '2024 –', url: 'https://github.com/GEJ1/curso-ml-neurotransmitiendo',
+    text: { en: 'Designed and teach the machine learning module.', es: 'Armé y dicto el módulo de machine learning.' },
+  },
+  {
+    title: { en: 'Data Science and Machine Learning with Python', es: 'Data Science y Machine Learning con Python' },
+    where: 'Instituto CPE', period: '2022 –',
+    text: { en: 'Data wrangling, data visualization and machine learning courses.', es: 'Cursos de data wrangling, visualización de datos y machine learning.' },
+  },
+  {
+    title: { en: 'Teaching assistant, Thesis Workshop I', es: 'Docente auxiliar, Taller de Tesis I' },
+    where: { en: "Master's in Data Mining and Knowledge Discovery, FCEyN-UBA", es: 'Maestría en Explotación de Datos y Descubrimiento del Conocimiento, FCEyN-UBA' }, period: '2022 – 2023',
+  },
+  {
+    title: { en: 'Analysis and visualization with Python for Neuroscience', es: 'Análisis y visualización con Python para Neurociencias' },
+    where: { en: 'Argentine Society for Neuroscience (SAN)', es: 'Sociedad Argentina de Investigación en Neurociencias (SAN)' }, period: '2022', url: 'https://github.com/gastonbujia/curso-visualizacion-datos-SAN-2022',
+  },
+  {
+    title: 'Exactas Programa (Python)',
+    where: 'FCEyN-UBA', period: '2022',
+  },
+  {
+    title: { en: 'Python, web scraping and automation', es: 'Python, web scraping y automatización' },
+    where: 'Instituto Humai', period: '2021 – 2022', url: 'https://youtu.be/IRGrqXHDMxM',
+    text: { en: 'Course material and classes; the link is the Python automation workshop.', es: 'Material y clases; el link es el taller de automatización con Python.' },
+  },
+  {
+    title: { en: 'Web scraping with Python', es: 'Web scraping con Python' },
+    where: 'freeCodeCamp', period: '2021', url: 'https://github.com/GEJ1/web_scraping_freecodecamp',
+  },
 ];
 
 // Artículos (todos en español salvo que se indique). `code` es opcional.
@@ -148,6 +232,11 @@ export const ui = {
   nav: { about: { en: 'About', es: 'Sobre mí' }, current: { en: 'Current work', es: 'Trabajo actual' }, research: { en: 'Research', es: 'Investigación' }, media: { en: 'Media', es: 'Prensa' }, teaching: { en: 'Teaching', es: 'Docencia' }, writing: { en: 'Writing', es: 'Escritos' } },
   news: { en: 'News', es: 'Novedades' },
   publications: { en: 'Publications', es: 'Publicaciones' },
+  previously: { en: 'Previously', es: 'Antes' },
+  preprints: { en: 'Preprints', es: 'Preprints' },
+  scholarAll: { en: 'Full list, including conference abstracts, on Google Scholar →', es: 'Lista completa, con resúmenes de congresos, en Google Scholar →' },
+  courses: { en: 'Courses', es: 'Cursos' },
+  supervision: { en: 'Thesis co-supervision · B.Sc. in Computer Science, UBA', es: 'Co-dirección de tesis · Lic. en Ciencias de la Computación, UBA' },
   software: { en: 'Software', es: 'Software' },
   press: { en: 'In the press', es: 'En los medios' },
   talks: { en: 'Podcasts, interviews & talks', es: 'Podcasts, entrevistas y charlas' },

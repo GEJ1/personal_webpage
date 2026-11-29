@@ -1,7 +1,7 @@
 ---
 import {
-  type Lang, t, profile, about, current, news, publications, selfAuthor,
-  software, press, talks, teaching, writing, ui,
+  type Lang, t, profile, about, current, previous, news, publications, selfAuthor,
+  software, press, talks, teaching, supervision, writing, ui,
 } from '../data/content';
 
 interface Props { lang: Lang }
@@ -11,6 +11,12 @@ const fmtMonth = (ym: string) =>
   new Date(`${ym}-01T12:00:00`).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', { month: 'short', year: 'numeric' });
 const fmtDay = (ymd: string) =>
   new Date(`${ymd}T12:00:00`).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+const byYear = (a: { year: number }, b: { year: number }) => b.year - a.year;
+const pubGroups = [
+  { label: ui.publications, items: publications.filter((p) => !p.preprint).sort(byYear) },
+  { label: ui.preprints, items: publications.filter((p) => p.preprint).sort(byYear) },
+];
+const scholar = profile.links.find((l) => l.label === 'Google Scholar')?.url;
 const boldSelf = (authors: string) => authors.replace(selfAuthor, (m) => `<strong>${m}</strong>`);
 const [user, domain] = profile.email.split('@');
 
@@ -60,23 +66,40 @@ const sections = [
         <h3 class="feature-title">{t(current.title, lang)}</h3>
         {current.body.map((p) => <p set:html={t(p, lang)} />)}
       </article>
+
+      <h3>{t(ui.previously, lang)}</h3>
+      <ul class="plain">
+        {previous.map((x) => (
+          <li class="course">
+            <div class="course-head"><span>{t(x.title, lang)}</span><span class="period">{x.period}</span></div>
+            <span class="muted">{t(x.where, lang)}</span>
+            <p class="course-text">{t(x.text, lang)}</p>
+            <p class="course-text small">{x.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url}>{t(l.label, lang)}</a></>)}</p>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section id="research">
       <h2>{t(ui.nav.research, lang)}</h2>
-      <h3>{t(ui.publications, lang)}</h3>
-      <ol class="pubs">
-        {publications.map((p) => (
-          <li>
-            <span class="year">{p.year}</span>
-            <div>
-              <a class="pub-title" href={p.url}>{p.title}</a>
-              <p class="authors" set:html={boldSelf(p.authors)} />
-              <p class="venue">{p.venue}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      {pubGroups.map((g) => (
+        <>
+          <h3>{t(g.label, lang)}</h3>
+          <ol class="pubs">
+            {g.items.map((p) => (
+              <li>
+                <span class="year">{p.year}</span>
+                <div>
+                  <a class="pub-title" href={p.url}>{p.title}</a>
+                  <p class="authors" set:html={boldSelf(p.authors)} />
+                  <p class="venue">{p.venue}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
+      {scholar && <p class="scholar"><a href={scholar}>{t(ui.scholarAll, lang)}</a></p>}
 
       <h3>{t(ui.software, lang)}</h3>
       <ul class="plain">
@@ -114,8 +137,22 @@ const sections = [
 
     <section id="teaching">
       <h2>{t(ui.nav.teaching, lang)}</h2>
+      <h3>{t(ui.courses, lang)}</h3>
       <ul class="plain">
-        {teaching.map((c) => <li><a href={c.url}>{t(c.title, lang)}</a> <span class="muted">· {c.where}</span></li>)}
+        {teaching.map((c) => (
+          <li class="course">
+            <div class="course-head">
+              {c.url ? <a href={c.url}>{t(c.title, lang)}</a> : <span>{t(c.title, lang)}</span>}
+              <span class="period">{c.period.replace(/–\s*$/, lang === 'es' ? '– actualidad' : '– present')}</span>
+            </div>
+            <span class="muted">{t(c.where, lang)}</span>
+            {c.text && <p class="course-text">{t(c.text, lang)}</p>}
+          </li>
+        ))}
+      </ul>
+      <h3>{t(ui.supervision, lang)}</h3>
+      <ul class="plain">
+        {supervision.map((x) => <li><strong>{x.student}</strong> — <em>{t(x.title, lang)}</em> <span class="muted">· {t(x.status, lang)}</span></li>)}
       </ul>
     </section>
 
@@ -196,6 +233,13 @@ const sections = [
   .authors :global(strong) { color: var(--ink); font-weight: 600; }
   .venue { margin: 2px 0 0; font-size: 0.9rem; font-style: italic; }
 
+  .course { padding: 8px 0 !important; }
+  .course-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .course-head span:first-child { font-weight: 500; }
+  .period { color: var(--muted); font-size: 0.88rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .course .muted { font-size: 0.92rem; }
+  .course-text { margin: 2px 0 0; font-size: 0.92rem; }
+  .scholar { margin: 20px 0 0; font-size: 0.92rem; }
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { padding: 5px 0; }
 
