@@ -20,6 +20,9 @@ const pubGroups = [
 const scholar = profile.links.find((l) => l.label === 'Google Scholar')?.url;
 const boldSelf = (authors: string) => authors.replace(selfAuthor, (m) => `<strong>${m}</strong>`);
 const [user, domain] = profile.email.split('@');
+// El mail no va literal en el HTML: se guarda invertido y se arma con JS al cargar (anti-scraping).
+const rev = (x: string) => [...x].reverse().join('');
+const [dName, dTld] = domain.split('.');
 // Contenido externo que se consulta: abre en pestaña nueva
 const ext = { target: '_blank', rel: 'noopener' };
 
@@ -45,7 +48,10 @@ const sections = [
 
     <ul class="links">
       {profile.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
-      <li class="mail">{user}<span aria-hidden="true">&#64;</span>{domain}</li>
+      <li class="mail">
+        <a class="mail-link" href="#" data-u={rev(user)} data-d={rev(domain)}>Email</a>
+        <noscript>{user} [at] {dName} [dot] {dTld}</noscript>
+      </li>
     </ul>
   </aside>
 
@@ -204,6 +210,14 @@ const sections = [
 </div>
 
 <script>
+  // Armar el link de mail (está invertido en el HTML para que no lo levanten los robots)
+  document.querySelectorAll<HTMLAnchorElement>('.mail-link').forEach((a) => {
+    const r = (x = '') => [...x].reverse().join('');
+    const addr = `${r(a.dataset.u)}@${r(a.dataset.d)}`;
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+  });
+
   // Copiar BibTeX al portapapeles
   document.querySelectorAll<HTMLButtonElement>('.cite .copy').forEach((btn) => {
     const label = btn.textContent;
