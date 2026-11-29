@@ -1,0 +1,230 @@
+---
+import {
+  type Lang, t, profile, about, current, news, publications, selfAuthor,
+  software, press, talks, teaching, writing, ui,
+} from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const fmtMonth = (ym: string) =>
+  new Date(`${ym}-01T12:00:00`).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', { month: 'short', year: 'numeric' });
+const fmtDay = (ymd: string) =>
+  new Date(`${ymd}T12:00:00`).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+const boldSelf = (authors: string) => authors.replace(selfAuthor, (m) => `<strong>${m}</strong>`);
+const [user, domain] = profile.email.split('@');
+
+const sections = [
+  ['about', ui.nav.about], ['current', ui.nav.current], ['research', ui.nav.research],
+  ['media', ui.nav.media], ['teaching', ui.nav.teaching], ['writing', ui.nav.writing],
+] as const;
+---
+<div class="shell">
+  <div class="lang" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
+    <a href="/" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>English</a>
+    <a href="/es/" lang="es" aria-current={lang === 'es' ? 'page' : undefined}>Español</a>
+  </div>
+  <aside class="side">
+    <img class="photo" src={profile.photo} alt={profile.name} width="160" height="160" />
+    <h1 class="name">{profile.name}</h1>
+    <p class="role">{t(profile.role, lang)}<br /><span>{profile.affiliation}</span></p>
+    <p class="degree">{t(profile.degree, lang)}</p>
+
+    <nav class="toc" aria-label="Sections">
+      {sections.map(([id, label]) => <a href={`#${id}`}>{t(label, lang)}</a>)}
+    </nav>
+
+    <ul class="links">
+      {profile.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
+      <li class="mail">{user}<span aria-hidden="true">&#64;</span>{domain}</li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="about">
+      <h2>{t(ui.nav.about, lang)}</h2>
+      <div class="prose">{about.map((p) => <p set:html={t(p, lang)} />)}</div>
+
+      <h3>{t(ui.news, lang)}</h3>
+      <ul class="news">
+        {news.map((n) => (
+          <li><time datetime={n.date}>{fmtMonth(n.date)}</time><span set:html={t(n.text, lang)} /></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="current">
+      <h2>{t(ui.nav.current, lang)}</h2>
+      <article class="feature">
+        <p class="eyebrow">{t(current.role, lang)} · {t(current.period, lang)}</p>
+        <h3 class="feature-title">{t(current.title, lang)}</h3>
+        {current.body.map((p) => <p set:html={t(p, lang)} />)}
+      </article>
+    </section>
+
+    <section id="research">
+      <h2>{t(ui.nav.research, lang)}</h2>
+      <h3>{t(ui.publications, lang)}</h3>
+      <ol class="pubs">
+        {publications.map((p) => (
+          <li>
+            <span class="year">{p.year}</span>
+            <div>
+              <a class="pub-title" href={p.url}>{p.title}</a>
+              <p class="authors" set:html={boldSelf(p.authors)} />
+              <p class="venue">{p.venue}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h3>{t(ui.software, lang)}</h3>
+      <ul class="plain">
+        {software.map((s) => <li><a href={s.url}><strong>{s.name}</strong></a> — {t(s.text, lang)}</li>)}
+      </ul>
+    </section>
+
+    <section id="media">
+      <h2>{t(ui.nav.media, lang)}</h2>
+      <h3>{t(ui.press, lang)}</h3>
+      <ul class="press">
+        {press.map((p) => (
+          <li>
+            <a href={p.url}>
+              <span class="outlet">{p.outlet} · <time datetime={p.date}>{fmtDay(p.date)}</time></span>
+              <span class="press-title">{p.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h3>{t(ui.talks, lang)}</h3>
+      <ul class="talks">
+        {talks.map((v) => (
+          <li>
+            <a href={v.url}>
+              <img src={`https://i.ytimg.com/vi/${v.youtube}/mqdefault.jpg`} alt="" loading="lazy" width="320" height="180" />
+              <span class="kind">{t(v.kind, lang)}</span>
+              <span class="talk-title">{t(v.title, lang)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>{t(ui.nav.teaching, lang)}</h2>
+      <ul class="plain">
+        {teaching.map((c) => <li><a href={c.url}>{t(c.title, lang)}</a> <span class="muted">· {c.where}</span></li>)}
+      </ul>
+    </section>
+
+    <section id="writing">
+      <h2>{t(ui.nav.writing, lang)}{lang === 'en' && <span class="note"> (mostly in Spanish)</span>}</h2>
+      <ul class="plain">
+        {writing.map((w) => (
+          <li>
+            <a href={w.url}>{w.title}</a> <span class="muted">· {w.where}</span>
+            {w.code && <> · <a class="small" href={w.code}>{t(ui.code, lang)}</a></>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <footer>© {new Date().getFullYear()} {profile.name}</footer>
+  </main>
+</div>
+
+<style>
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 76px 24px 64px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 64px;
+  }
+  .side { position: sticky; top: 76px; align-self: start; }
+  .photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
+  .name { font-family: var(--serif); font-weight: 600; font-size: 1.75rem; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .role { margin: 0 0 6px; font-weight: 500; }
+  .role span { font-weight: 400; color: var(--muted); }
+  .degree { margin: 0 0 24px; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+  .toc { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
+  .toc a { color: var(--ink); font-size: 0.92rem; padding: 2px 0; }
+  .toc a:hover { color: var(--accent); text-decoration: none; }
+  .links { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9rem; }
+  .links .mail { color: var(--muted); flex-basis: 100%; }
+  .lang {
+    position: absolute; top: 20px; right: 24px; z-index: 10;
+    display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden;
+    background: var(--surface); font-size: 0.95rem; font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+  .lang a { padding: 7px 18px; color: var(--muted); }
+  .lang a[aria-current] { background: var(--accent); color: var(--bg); }
+  .lang a:not([aria-current]):hover { color: var(--accent); text-decoration: none; background: var(--accent-soft); }
+
+  main { min-width: 0; }
+  section { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--rule); scroll-margin-top: 24px; }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0 0 18px; letter-spacing: -0.01em; }
+  h3 { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 32px 0 14px; }
+  .note { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+  .prose p { margin: 0 0 14px; font-size: 1.03rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.88rem; }
+
+  .news { list-style: none; padding: 0; margin: 0; }
+  .news li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 6px 0; font-size: 0.95rem; }
+  .news time { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .feature { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; padding: 24px 28px; }
+  .feature .eyebrow { margin: 0 0 6px; font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+  .feature-title { font-family: var(--serif); text-transform: none; letter-spacing: -0.005em; font-size: 1.3rem; color: var(--ink); margin: 0 0 12px; }
+  .feature p:not(.eyebrow) { margin: 0 0 10px; }
+  .feature p:last-child { margin-bottom: 0; }
+
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pubs li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 12px 0; }
+  .pubs li + li { border-top: 1px dashed var(--rule); }
+  .year { color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .pub-title { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .pub-title:hover { color: var(--accent); }
+  .authors { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+  .authors :global(strong) { color: var(--ink); font-weight: 600; }
+  .venue { margin: 2px 0 0; font-size: 0.9rem; font-style: italic; }
+
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain li { padding: 5px 0; }
+
+  .press { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .press a { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 20px; color: var(--ink); transition: border-color .15s; }
+  .press a:hover { border-color: var(--accent); text-decoration: none; }
+  .outlet { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 4px; }
+  .press-title { font-family: var(--serif); font-size: 1.08rem; line-height: 1.35; }
+
+  .talks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .talks a { display: block; color: var(--ink); }
+  .talks a:hover { text-decoration: none; }
+  .talks img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); margin-bottom: 8px; transition: opacity .15s; }
+  .talks a:hover img { opacity: .85; }
+  .kind { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .talk-title { font-size: 0.95rem; line-height: 1.4; font-weight: 500; }
+  .talks a:hover .talk-title { color: var(--accent); }
+
+  footer { color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; gap: 32px; padding: 72px 16px 48px; }
+    .lang { top: 16px; right: 50%; transform: translateX(50%); }
+    .side { position: static; text-align: center; }
+    .photo { margin: 0 auto 16px; width: 120px; height: 120px; }
+    .toc { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+    .links { justify-content: center; }
+    .feature { padding: 20px; }
+    .news li { grid-template-columns: 80px 1fr; }
+    .pubs li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
