@@ -3,6 +3,10 @@ import type { Lang } from '../data/content';
 interface Props { lang: Lang; title: string; description: string }
 const { lang, title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`/og-${lang}.png`, Astro.site);
+const ogAlt = lang === 'es'
+  ? 'Gustavo Juantorena: Doctor en Ciencias de la Computación, Technical Project Manager en evaluación educativa en el LIAA (UBA–CONICET)'
+  : 'Gustavo Juantorena: PhD in Computer Science, Technical Project Manager for educational assessment at LIAA (UBA–CONICET)';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -14,10 +18,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
     <link rel="alternate" hreflang="es" href={new URL('/es/', Astro.site)} />
-    <meta property="og:type" content="website" />
+    <!-- Vista previa en redes. Las imágenes se regeneran con scripts/og/make-og.sh -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Gustavo Juantorena" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/gus.jpg', Astro.site)} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_AR'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta property="profile:first_name" content="Gustavo" />
+    <meta property="profile:last_name" content="Juantorena" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@GJuantorena" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

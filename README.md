@@ -13,3 +13,11 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # genera dist/
 ```
+
+## Imagen para redes sociales
+
+La vista previa al compartir el link (LinkedIn, X, WhatsApp, etc.) usa `public/og-en.png` y `public/og-es.png` (1200×630). Si cambia el puesto o el título, editá los textos en `scripts/og/card.html` y regenerá las imágenes con:
+
+```bash
+./scripts/og/make-og.sh   # requiere Google Chrome
+```
