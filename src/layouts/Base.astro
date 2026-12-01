@@ -4,7 +4,9 @@ import { jsonLd } from '../lib/seo';
 interface Props { lang: Lang; title: string; description: string }
 const { lang, title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`/og-${lang}.png`, Astro.site);
+// Subir OG_VERSION cada vez que se regeneran las imágenes, para que las redes no usen la vieja en caché
+const OG_VERSION = 2;
+const ogImage = new URL(`/og-${lang}.png?v=${OG_VERSION}`, Astro.site);
 const ogAlt = lang === 'es'
   ? 'Gustavo Juantorena: Doctor en Ciencias de la Computación, Technical Project Manager en evaluación educativa en el LIAA (UBA–CONICET)'
   : 'Gustavo Juantorena: PhD in Computer Science, Technical Project Manager for educational assessment at LIAA (UBA–CONICET)';

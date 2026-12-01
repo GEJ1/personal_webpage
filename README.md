@@ -21,3 +21,5 @@ La vista previa al compartir el link (LinkedIn, X, WhatsApp, etc.) usa `public/o
 ```bash
 ./scripts/og/make-og.sh   # requiere Google Chrome
 ```
+
+Después subí `OG_VERSION` en `src/layouts/Base.astro`, para que LinkedIn, X, etc. no sigan mostrando la imagen anterior guardada en caché.
