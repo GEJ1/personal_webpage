@@ -20,6 +20,7 @@ export const profile = {
   email: 'gjuantorena@gmail.com',
   links: [
     { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=gcAKY2IAAAAJ' },
+    { label: 'ORCID', url: 'https://orcid.org/0000-0001-8248-7630' },
     { label: 'GitHub', url: 'https://github.com/GEJ1' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gustavo-juantorena-1674b2a4/' },
     { label: 'Substack', url: 'https://gustavojuantorena.substack.com' },

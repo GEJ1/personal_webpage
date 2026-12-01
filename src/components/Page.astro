@@ -254,9 +254,9 @@ const sections = [
     gap: 64px;
   }
   .side { align-self: start; }
-  /* Fija solo si la columna entra entera en la pantalla (~705px de alto + 76px arriba + margen).
+  /* Fija solo si la columna entra entera en la pantalla (~730px de alto + 76px arriba + margen).
      Si se agrega contenido a la columna, subir este umbral. */
-  @media (min-height: 800px) and (min-width: 861px) {
+  @media (min-height: 830px) and (min-width: 861px) {
     .side { position: sticky; top: 76px; }
   }
   .photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
@@ -366,7 +366,7 @@ const sections = [
     transition: opacity .2s, transform .2s, border-color .15s;
   }
   .to-top:hover { text-decoration: none; border-color: var(--accent); }
-  @media (max-height: 799px), (max-width: 860px) {
+  @media (max-height: 829px), (max-width: 860px) {
     .to-top { display: flex; }
     .to-top.visible { opacity: 0.92; transform: none; pointer-events: auto; }
   }

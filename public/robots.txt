@@ -1,0 +1,5 @@
+# Se permite indexar todo el sitio: buscadores y asistentes de IA.
+User-agent: *
+Allow: /
+
+Sitemap: https://gustavojuantorena.com/sitemap.xml

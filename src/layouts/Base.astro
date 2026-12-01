@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../data/content';
+import { jsonLd } from '../lib/seo';
 interface Props { lang: Lang; title: string; description: string }
 const { lang, title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -18,6 +19,9 @@ const ogAlt = lang === 'es'
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
     <link rel="alternate" hreflang="es" href={new URL('/es/', Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={jsonLd(Astro.site!, lang)} />
     <!-- Vista previa en redes. Las imágenes se regeneran con scripts/og/make-og.sh -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Gustavo Juantorena" />
