@@ -76,7 +76,7 @@ export const previous = [
 
 export const news = [
   { date: '2026-12', text: { en: 'The <a href="#research">pyxations paper</a> is out in the <em>Journal of Open Source Software</em>.', es: 'Salió el <a href="#research">paper de pyxations</a> en el <em>Journal of Open Source Software</em>.' } },
-  { date: '2026-11', text: { en: 'Our mouse-based screening for mild cognitive impairment was covered by <a href="#media">CONICET and Infobae</a>.', es: 'Nuestro screening de deterioro cognitivo leve basado en el mouse salió en <a href="#media">CONICET e Infobae</a>.' } },
+  { date: '2026-11', text: { en: 'Our mouse-based screening for mild cognitive impairment was covered by <a href="#media">30+ outlets, including CONICET and Infobae</a>.', es: 'Nuestro screening de deterioro cognitivo leve basado en el mouse salió en <a href="#media">más de 30 medios, entre ellos CONICET e Infobae</a>.' } },
   { date: '2026-10', text: { en: 'Defended my PhD in Computer Science (UBA) with highest honors.', es: 'Defendí mi doctorado en Ciencias de la Computación (UBA), con calificación Sobresaliente.' } },
   { date: '2026-07', text: { en: 'New paper in <em>Scientific Reports</em> on detecting MCI from mouse trajectories.', es: 'Nuevo paper en <em>Scientific Reports</em> sobre detección de DCL a partir de trayectorias del mouse.' } },
   { date: '2026-04', text: { en: 'Started as Technical Project Manager for educational assessment projects at LIAA.', es: 'Empecé como Technical Project Manager de proyectos de evaluación educativa en el LIAA.' } },
