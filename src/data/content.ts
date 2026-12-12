@@ -260,6 +260,27 @@ export const activities: { text: Text; year: number | string }[] = [
 
 export const press = [
   {
+    outlet: 'MDZ',
+    more: true,
+    date: '2026-12-08',
+    title: '¿Puede una computadora detectar señales de deterioro cognitivo por cómo movemos el mouse?',
+    url: 'https://www.mdzol.com/sociedad/2026/12/8/puede-una-computadora-detectar-senales-de-deterioro-cognitivo-por-como-movemos-el-mouse-2000725.html',
+  },
+  {
+    outlet: 'El Día',
+    more: true,
+    date: '2026-11-30',
+    title: 'Deterioro cognitivo: detectan sus signos tempranos con el movimiento del mouse',
+    url: 'https://www.eldia.com/informacion-general/deterioro-cognitivo-detectan-sus-signos-tempranos-con-el-movimiento-del-mouse-informacion-general_1796013444',
+  },
+  {
+    outlet: 'Río Negro',
+    more: true,
+    date: '2026-11-28',
+    title: 'En solo 10 minutos: el avance científico argentino que podría ayudar a detectar el deterioro cognitivo',
+    url: 'https://www.rionegro.com.ar/tecnologia/en-solo-10-minutos-el-avance-cientifico-argentino-que-podria-ayudar-a-detectar-el-deterioro-cognitivo-4817497/',
+  },
+  {
     outlet: 'Infobae',
     date: '2026-11-28',
     title: 'Una IA argentina detecta señales tempranas de deterioro cognitivo a través del uso del mouse de la computadora',
@@ -354,6 +375,7 @@ export const ui = {
   supervision: { en: 'Thesis co-supervision · B.Sc. in Computer Science, UBA', es: 'Co-dirección de tesis · Lic. en Ciencias de la Computación, UBA' },
   software: { en: 'Software', es: 'Software' },
   press: { en: 'In the press', es: 'En los medios' },
+  pressMore: { en: 'The mouse study was covered by 30+ outlets, including', es: 'El estudio del mouse salió en más de 30 medios, entre ellos' },
   talks: { en: 'Podcasts, interviews & talks', es: 'Podcasts, entrevistas y charlas' },
   code: { en: 'code', es: 'código' },
   inSpanish: { en: 'in Spanish', es: '' },

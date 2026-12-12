@@ -17,6 +17,7 @@ const pubGroups = [
   { label: ui.publications, items: publications.filter((p) => !p.preprint).sort(byYear) },
   { label: ui.preprints, items: publications.filter((p) => p.preprint).sort(byYear) },
 ];
+const pressMore = press.filter((p) => p.more);
 const scholar = profile.links.find((l) => l.label === 'Google Scholar')?.url;
 const boldSelf = (authors: string) => authors.replace(selfAuthor, (m) => `<strong>${m}</strong>`);
 const [user, domain] = profile.email.split('@');
@@ -136,7 +137,7 @@ const sections = [
       <h2>{t(ui.nav.media, lang)}</h2>
       <h3>{t(ui.press, lang)}</h3>
       <ul class="press">
-        {press.map((p) => (
+        {press.filter((p) => !p.more).map((p) => (
           <li>
             <a href={p.url} {...ext}>
               <span class="outlet">{p.outlet} · <time datetime={p.date}>{fmtDay(p.date)}</time></span>
@@ -145,6 +146,7 @@ const sections = [
           </li>
         ))}
       </ul>
+      <p class="press-more">{t(ui.pressMore, lang)}: {pressMore.map((p, i) => <>{i > 0 && ' · '}<a href={p.url} title={p.title} {...ext}>{p.outlet}<NewTab lang={lang} /></a></>)}.</p>
 
       <h3>{t(ui.talks, lang)}</h3>
       <ul class="talks">
@@ -338,6 +340,7 @@ const sections = [
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { padding: 5px 0; }
 
+  .press-more { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; }
   .press { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .press a { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 20px; color: var(--ink); transition: border-color .15s; }
   .press a:hover { border-color: var(--accent); text-decoration: none; }
