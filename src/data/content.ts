@@ -75,6 +75,7 @@ export const previous = [
 ];
 
 export const news = [
+  { date: '2026-12', text: { en: 'The <a href="#research">pyxations paper</a> is out in the <em>Journal of Open Source Software</em>.', es: 'Salió el <a href="#research">paper de pyxations</a> en el <em>Journal of Open Source Software</em>.' } },
   { date: '2026-11', text: { en: 'Our mouse-based screening for mild cognitive impairment was covered by <a href="#media">CONICET and Infobae</a>.', es: 'Nuestro screening de deterioro cognitivo leve basado en el mouse salió en <a href="#media">CONICET e Infobae</a>.' } },
   { date: '2026-10', text: { en: 'Defended my PhD in Computer Science (UBA) with highest honors.', es: 'Defendí mi doctorado en Ciencias de la Computación (UBA), con calificación Sobresaliente.' } },
   { date: '2026-07', text: { en: 'New paper in <em>Scientific Reports</em> on detecting MCI from mouse trajectories.', es: 'Nuevo paper en <em>Scientific Reports</em> sobre detección de DCL a partir de trayectorias del mouse.' } },
@@ -99,6 +100,24 @@ export const publications: { year: number; title: string; authors: string; venue
   volume    = {16},
   year      = {2026},
   doi       = {10.1038/s41598-026-62955-9}
+}`,
+  },
+  {
+    year: 2026,
+    title: 'Pyxations: organizing, parsing, and analyzing eye-movement data using Python',
+    authors: 'G. Ruarte, G. E. Juantorena, J. González, J. E. Kamienkowski',
+    venue: 'Journal of Open Source Software',
+    url: 'https://doi.org/10.21105/joss.10899',
+    abstract: 'Pyxations is a Python-based toolbox designed to unify the organization, parsing, and analysis of eye-movement data. It supports multiple common recording formats and detection algorithms, and offers integrated tools for preprocessing, visualization, and downstream analysis. Pyxations converts sample-level recordings from its supported eye trackers to the eye-tracking physiological format defined by BIDS and writes processed samples and detected eye movements to a linked, validator-tested BIDS Derivatives dataset using the general derivatives conventions and physiological recording file types. By standardizing these steps, Pyxations facilitates reproducibility and makes it easier to compare results across tasks, devices, and studies.',
+    bibtex: `@article{ruarte2026pyxations,
+  title     = {Pyxations: organizing, parsing, and analyzing eye-movement data using Python},
+  author    = {Ruarte, Gonzalo and Juantorena, Gustavo and González, Joaquín and Kamienkowski, Juan Esteban},
+  journal   = {Journal of Open Source Software},
+  volume    = {11},
+  number    = {128},
+  pages     = {10899},
+  year      = {2026},
+  doi       = {10.21105/joss.10899}
 }`,
   },
   {
